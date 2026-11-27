@@ -1,127 +1,53 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Training Institute Management System - Workshop 1</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            padding: 32px;
-        }
-        h1 {
-            color: #0f172a;
-            margin-top: 0;
-            font-size: 28px;
-        }
-        p.subtitle {
-            color: #64748b;
-            font-size: 16px;
-            margin-bottom: 28px;
-        }
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-top: 24px;
-        }
-        .card {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 24px;
-            background-color: #f8fafc;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-        }
-        .card h2 {
-            margin-top: 0;
-            font-size: 20px;
-            color: #1e293b;
-        }
-        .card p {
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        .btn {
-            display: inline-block;
-            background-color: #2563eb;
-            color: white;
-            text-decoration: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 14px;
-            margin-right: 8px;
-        }
-        .btn:hover {
-            background-color: #1d4ed8;
-        }
-        .btn-secondary {
-            background-color: #e2e8f0;
-            color: #334155;
-        }
-        .btn-secondary:hover {
-            background-color: #cbd5e1;
-        }
-        .info-box {
-            margin-top: 32px;
-            padding: 16px;
-            background-color: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            border-radius: 4px;
-            font-size: 14px;
-            color: #1e40af;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMS - Training Institute Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <div class="container">
-        <h1>Training Institute Management System</h1>
-        <p class="subtitle">Workshop 1 - Foundation &amp; CRUD Operations</p>
-
-        <div class="card-grid">
-            <div class="card">
-                <h2>Manage Students</h2>
-                <p>Create, view, update, and delete training institute student records with validation and session notifications.</p>
-                <a href="/students" class="btn">View Students</a>
-                <a href="/students/create" class="btn btn-secondary">+ New Student</a>
-            </div>
-
-            <div class="card">
-                <h2>Manage Courses</h2>
-                <p>Create, view, update, and delete institute courses with duration, fee, difficulty, and status tracking.</p>
-                <a href="/courses" class="btn">View Courses</a>
-                <a href="/courses/create" class="btn btn-secondary">+ New Course</a>
+<body class="bg-slate-50 min-h-screen">
+    <nav class="bg-indigo-700 shadow">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-white text-2xl font-bold tracking-wide">TIMS</a>
+            <div class="flex gap-6">
+                <a href="/students" class="text-indigo-100 hover:text-white font-medium transition">Students</a>
+                <a href="/courses" class="text-indigo-100 hover:text-white font-medium transition">Courses</a>
             </div>
         </div>
+    </nav>
 
-        <div class="info-box">
-            <strong>Workshop 1 Checklist:</strong>
-            <ul style="margin: 8px 0 0 0; padding-left: 20px;">
-                <li>Student Model, Migrations, and full CRUD operations (List, Create, Show, Edit, Delete).</li>
-                <li>Course Model, Migrations, and full CRUD operations (List, Create, Show, Edit, Delete).</li>
-                <li>Validation rules for both models (including unique email with update ignore).</li>
-                <li>Method spoofing (@method('PUT') and @method('DELETE')) and CSRF protection (@csrf).</li>
-            </ul>
+    <main class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-extrabold text-indigo-700 mb-4">Training Institute Management System</h1>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto">A modern platform to manage your students and courses with ease and efficiency.</p>
         </div>
-    </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Students Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center text-center border border-slate-100 hover:shadow-xl transition">
+                <div class="bg-indigo-100 rounded-full p-5 mb-5">
+                    <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-5-3.87M9 20H4v-2a4 4 0 015-3.87m6-4a4 4 0 11-8 0 4 4 0 018 0zm6 0a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Students</h2>
+                <p class="text-slate-500 mb-6">Manage student profiles, enrolments, and contact information all in one place.</p>
+                <a href="/students" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">View Students</a>
+            </div>
+
+            <!-- Courses Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center text-center border border-slate-100 hover:shadow-xl transition">
+                <div class="bg-indigo-100 rounded-full p-5 mb-5">
+                    <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Courses</h2>
+                <p class="text-slate-500 mb-6">Create and manage courses, set difficulty levels, fees, and track active offerings.</p>
+                <a href="/courses" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">View Courses</a>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
