@@ -14,6 +14,13 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('Training Institute Management System')
+            ->assertSee('class="navbar"', false)
+            ->assertSee('class="footer"', false)
+            ->assertSee(route('students.index'), false)
+            ->assertSee(route('students.create'), false)
+            ->assertSee(route('courses.index'), false)
+            ->assertSee(route('courses.create'), false);
     }
 }

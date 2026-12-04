@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Courses</title>
-</head>
-<body>
+<x-layouts.app title="Courses">
     <h1>Courses</h1>
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+    <div class="actions-bar">
+        <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+    </div>
 
-    <a href="/courses/create">Create Course</a>
-
-    <table border="1" cellpadding="10">
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -25,42 +18,29 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($courses as $course)
+            @forelse ($courses as $course)
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
                     <td>{{ $course->duration }}</td>
-                    <td>${{ number_format($course->fee, 2) }}</td>
+                    <td>${{ number_format((float) $course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="/courses/{{ $course->id }}">
+                    <td class="table-actions">
+                        <a href="{{ route('courses.show', $course) }}" class="btn btn-secondary btn-sm">
                             View
                         </a>
-                        <a href="/courses/{{ $course->id }}/edit">
+                        <a href="{{ route('courses.edit', $course) }}" class="btn btn-sm">
                             Edit
                         </a>
-                        <form
-                            action="/courses/{{ $course->id }}"
-                            method="POST"
-                            style="display:inline"
-                        >
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">
-                                Delete
-                            </button>
-                        </form>
+                        <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">
-                        No courses found.
-                    </td>
+                    <td colspan="7">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+</x-layouts.app>
